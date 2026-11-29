@@ -1,0 +1,505 @@
+# Umbriel configuration — ported from niri (niri.kdl), dms/quickshell swapped
+# for the Noctalia shell.
+#
+# Most changes apply when the file is saved. Check edits with:
+#   umbriel config validate
+#
+# Complete reference: https://docs.noctalia.dev/umbriel/
+# Noctalia shell IPC: https://docs.noctalia.dev/noctalia/ipc/
+
+# ==============================================================================
+# Includes
+# The old niri config included dms/*.kdl files; those are gone now. Noctalia
+# does not need any includes.
+
+[include]
+files = []
+
+[include.optional]
+files = ["noctalia.toml"]
+
+# ==============================================================================
+# General
+# https://docs.noctalia.dev/umbriel/configuration/#general
+#
+[general]
+# Boot the Noctalia shell with the session (replaces dms/quickshell).
+autostart = ["noctalia"]
+# xwayland = true is the default.
+# xwayland_native_resolution = true
+# xwayland_primary_output = "DP-2"
+
+# ==============================================================================
+# Lid events
+# https://docs.noctalia.dev/umbriel/configuration/#events
+#
+# [events]
+# lid_close = "umbriel msg output-disable eDP-1"
+# lid_open = "umbriel msg output-enable eDP-1"
+
+# ==============================================================================
+# Screencast
+# https://docs.noctalia.dev/umbriel/configuration/#screencast
+#
+# [screencast]
+# disable_dynamic_confirmation = true
+
+# ==============================================================================
+# Outputs
+# Ported from niri `output "DP-2" / "DP-3"`. Names from `umbriel outputs`.
+# https://docs.noctalia.dev/umbriel/outputs/
+#
+[output.DP-2]
+mode = "2560x1440@180.002"
+position = [0, 0]
+scale = 1.0
+transform = "normal"
+
+[output.DP-3]
+mode = "2560x1440@180.002"
+position = [2560, 0]
+scale = 1.0
+transform = "normal"
+
+# Third monitor from the old dms-managed outputs (currently disconnected):
+# [output.HDMI-A-1]
+# mode = "1920x1080@60"
+# position = [4480, 0]
+# scale = 1.0
+# transform = "normal"
+
+# ==============================================================================
+# Appearance
+# https://docs.noctalia.dev/umbriel/appearance/
+#
+[appearance]
+prefer_no_csd = true      # niri: prefer-no-csd
+border_width = 3          # niri focus-ring width 3
+corner_radius = 12        # dms rule: geometry-corner-radius 12 on all windows
+
+[appearance.blur]
+radius = 3
+
+[appearance.shadow]
+enabled = true
+softness = 30             # niri shadow softness 30
+offset_x = 0              # niri shadow offset x=0
+offset_y = 5              # niri shadow offset y=5
+# niri `spread 5` has no umbriel equivalent.
+
+[colors]
+background = "#00000000"  # niri: background-color "transparent"
+shadow = "#00000077"      # niri shadow color "#0007"
+
+# niri focus-ring colors (umbriel draws one border instead of ring+border).
+[colors.border]
+focused = "#7fc8ffff"     # niri focus-ring active-color
+unfocused = "#505050ff"   # niri focus-ring inactive-color
+
+# ==============================================================================
+# Effects
+# Every effect is off until a preset is selected; border and window effects
+# scale with overview zoom.
+# https://docs.noctalia.dev/umbriel/effects/
+#
+# [include]
+# files = ["/usr/share/umbriel/effects/border/pulse/effect.toml"]
+#
+# [effects]
+# border = "pulse"
+# border_unfocused = true
+
+# ==============================================================================
+# Input
+# https://docs.noctalia.dev/umbriel/input/
+#
+[input.keyboard]
+layout = "us"             # niri xkb layout
+variant = "altgr-intl"    # niri xkb variant
+numlock_toggle = true     # niri: numlock
+
+[input.touchpad]
+tap = true                # niri: tap
+natural_scroll = true     # niri: natural-scroll
+
+# niri: focus-follows-mouse max-scroll-amount="0%"
+[input.focus]
+follows_mouse = "sloppy"
+follows_mouse_max_scroll = 0.0
+# hover_raises = true is the default (hover focuses; clicks raise).
+
+# niri: workspace-auto-back-and-forth
+[workspaces]
+back_and_forth = true
+
+# ==============================================================================
+# Keybinds
+# Defining this table replaces the built-in bind set, so every active bind that
+# should remain available is listed here.
+# Syntax: https://docs.noctalia.dev/umbriel/keybinds/
+# Actions: https://docs.noctalia.dev/umbriel/actions/
+# Noctalia IPC: https://docs.noctalia.dev/noctalia/ipc/
+[keybinds]
+
+# Applications and session
+"Mod" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }        # niri: fuzzel
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }        # dms: clipboard
+"Mod+Ctrl+M" = { action = "spawn noctalia msg panel-toggle control-center system", repeat = false } # dms: task manager
+# "Mod+N" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false } # dms: notification center
+"Mod+Y" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }        # dms: wallpaper browser
+"Mod+Shift+N" = { action = "spawn noctalia msg settings-open-plugin noctalia/notes", repeat = false } # dms: notepad
+"Mod+Ctrl+C" = { action = "spawn noctalia msg settings-toggle", repeat = false }          # dms: settings
+"Mod+X" = { action = "window-close", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+E" = { action = "session-quit", repeat = false }
+"Ctrl+Alt+Delete" = { action = "session-quit", repeat = false }
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+
+# niri: Super+Alt+L lock screen (swaylock) -> Noctalia lock screen
+"Super+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+# niri: Super+Alt+S orca toggle
+"Super+Alt+S" = { action = "spawn pkill orca || exec orca", allow_when_locked = true }
+
+# Screenshots -> Noctalia
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen pick", repeat = false }
+"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen pick", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+# Media, volume and brightness keys, routed through the Noctalia shell so its
+# OSDs show. Safe while the session is locked.
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Alt+Tab via the Noctalia window switcher, scoped to the focused monitor
+# (niri recent-windows: next-window scope="output").
+"Alt+Tab" = "spawn noctalia msg window-switcher hold output"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse output"
+# niri: next-window filter="app-id" — no per-app cycling in umbriel; this
+# cycles through all windows instead.
+"Alt+grave" = "window-focus-next"
+"Alt+Shift+grave" = "window-focus-previous"
+
+# Focus and movement (niri semantics: cross monitors/workspaces at edges)
+"Mod+Left" = "window-focus-or-output-left"
+"Mod+Right" = "window-focus-or-output-right"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+H" = "window-focus-or-output-left"
+"Mod+L" = "window-focus-or-output-right"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+
+# Move (niri semantics: cross monitors/workspaces at edges)
+"Mod+Shift+Left" = "window-move-or-output-left"
+"Mod+Shift+Right" = "window-move-or-output-right"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+H" = "window-move-or-output-left"
+"Mod+Shift+L" = "window-move-or-output-right"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+
+# Column ends
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+# Monitors
+"Mod+Ctrl+Left" = "output-focus-left"
+"Mod+Ctrl+Down" = "output-focus-down"
+"Mod+Ctrl+Up" = "output-focus-up"
+"Mod+Ctrl+Right" = "output-focus-right"
+"Mod+Ctrl+H" = "output-focus-left"
+"Mod+Ctrl+J" = "output-focus-down"
+"Mod+Ctrl+K" = "output-focus-up"
+"Mod+Ctrl+L" = "output-focus-right"
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J" = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L" = "column-move-to-output-right"
+
+# Workspaces
+"Mod+Page_Down" = "workspace-next"
+"Mod+Page_Up" = "workspace-previous"
+"Mod+U" = "workspace-next"
+"Mod+I" = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up" = "column-move-to-workspace-previous"
+"Mod+Ctrl+U" = "column-move-to-workspace-next"
+"Mod+Ctrl+I" = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up" = "workspace-move-up"
+"Mod+Shift+U" = "workspace-move-down"
+"Mod+Shift+I" = "workspace-move-up"
+
+# Mouse wheel (niri: cooldown 150 ms on workspace navigation)
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+# Shift+wheel replicates horizontal scrolling in applications
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+# Workspace numbers
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "column-move-to-workspace 1"
+"Mod+Shift+2" = "column-move-to-workspace 2"
+"Mod+Shift+3" = "column-move-to-workspace 3"
+"Mod+Shift+4" = "column-move-to-workspace 4"
+"Mod+Shift+5" = "column-move-to-workspace 5"
+"Mod+Shift+6" = "column-move-to-workspace 6"
+"Mod+Shift+7" = "column-move-to-workspace 7"
+"Mod+Shift+8" = "column-move-to-workspace 8"
+"Mod+Shift+9" = "column-move-to-workspace 9"
+
+# Consume / expel
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-from-right"
+"Mod+Period" = "window-consume-or-expel-right"
+"Mod+Ctrl+Comma" = "window-consume-from-left"
+"Mod+Ctrl+Period" = "window-consume-from-right"
+
+# Width and height
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-secondary-extent"
+# niri Mod+Ctrl+R (reset-window-height) has no umbriel equivalent.
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.02"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.02"
+
+# Window state and layout
+"Mod+F" = "window-toggle-maximize"           # niri: maximize-column
+"Mod+Shift+F" = "window-toggle-fullscreen"   # niri: fullscreen-window
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
+# niri Mod+Ctrl+F (expand-column-to-available-width) has no umbriel equivalent.
+"Mod+C" = "column-center"
+# niri Mod+Ctrl+C (center-visible-columns) has no equivalent; the bind now
+# toggles Noctalia settings instead (see above).
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Alt+Right" = "column-focus-tab-next"
+"Mod+Alt+Left" = "column-focus-tab-previous"
+"Mod+backslash" = "workspace-set-layout toggle scrolling master"
+"Mod+F1" = "workspace-set-layout scrolling"
+"Mod+F2" = "workspace-set-layout dwindle"
+"Mod+F3" = "workspace-set-layout master"
+"Mod+F4" = "workspace-set-layout stacking"
+# "Mod+N" = "column-move-tab-next"
+# "Mod+Shift+N" = "column-move-tab-previous"
+
+# Overview (niri Mod+Tab)
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+
+# Scratchpad (umbriel extra; Mod+Tab was freed by the overview, so cycling
+# moved here)
+# "Mod+Shift+S" = { action = "window-move-to-scratchpad", repeat = false }
+"Mod+S" = "scratchpad-toggle"
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+"Mod+Ctrl+Tab" = "scratchpad-focus-next"
+
+# Monitors power
+"Mod+Shift+P" = { action = "dpms-off", repeat = false }
+
+# ==============================================================================
+# Layout
+# https://docs.noctalia.dev/umbriel/layout/
+[layout]
+mode = "scrolling"             # niri's scrolling layout
+gap = 4                       # niri: gaps 16
+extent_presets = [0.33333, 0.5, 0.66667]  # niri preset-column-widths
+
+[layout.scrolling]
+center_focused = "never"       # niri: center-focused-column "never"
+default_extent_fraction = 0.5  # niri: default-column-width { proportion 0.5; }
+center_underfull_strip = false
+# center_on_overview_select = true
+
+# niri default-column-display "normal"
+[layout.tabs]
+default_display = "normal"
+
+# ==============================================================================
+# Window rules
+# Rules combine in order, with later values overriding earlier ones.
+# https://docs.noctalia.dev/umbriel/window-rules/
+
+# Blur windows over the cached wallpaper blur.
+[[window_rule]]
+blur = true
+
+# Noctalia's settings window floats at a predictable size.
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+# Picture-in-Picture and Zoom float (niri: firefox PiP + zoom).
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.app_id = "^zoom$"
+default_floating = true
+
+# Steam notification toasts
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+# Settings and preferences windows: half width, tiled (niri rule).
+[[window_rule]]
+match.app_id = ["^gnome-control-center$", "^pavucontrol$", "^nm-connection-editor$"]
+default_floating = false
+default_scrolling_extent = 0.5
+
+# Floating utilities (niri rule).
+[[window_rule]]
+match.app_id = ["^org\\.gnome\\.Calculator$", "^gnome-calculator$", "^galculator$", "^blueman-manager$", "^org\\.gnome\\.Nautilus$", "^xdg-desktop-portal$"]
+default_floating = true
+
+# Open maximized (niri: open-maximized).
+[[window_rule]]
+match.app_id = ["^firefox$", "^Godot$"]
+default_maximize = true
+
+# Floating (niri rule: Godot debug windows, keepassxc, MEGAsync).
+[[window_rule]]
+match.app_id = [".*(DEBUG).*", "^keepassxc$", "^MEGAsync$"]
+default_floating = true
+default_scratchpad = "default"
+
+# From the old dms window rules; re-enable when the third monitor is plugged
+# in. (HDMI-A-1 is currently disconnected.)
+# [[window_rule]]
+# match.app_id = "^MEGAsync$"
+# match.at_startup = true
+# default_output = "HDMI-A-1"
+# default_workspace = 3
+
+# Not portable:
+# - wezterm "default-column-width {}" (let the app pick its width per window):
+#   umbriel has no per-rule "application default" extent.
+# - "draw-border-with-background false": umbriel draws borders around windows,
+#   not behind them, so terminals don't need this.
+# - GNOME "clip-to-geometry": umbriel rounds corners natively via
+#   appearance.corner_radius.
+
+# ==============================================================================
+# Layer rules
+# https://docs.noctalia.dev/umbriel/layer-rules/
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.5
+blur_popups = true
+
+# Panels, the dock, notifications and OSDs open over windows, so they blur the
+# live content behind them. The bar and desktop widgets sit on the wallpaper and
+# keep the cached wallpaper blur.
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+# The old niri layer-rule placed quickshell (dms) in the backdrop; Noctalia
+# manages its own surfaces and needs no equivalent.
+
+# ==============================================================================
+# Overview and hot corners
+# https://docs.noctalia.dev/umbriel/workspaces-overview/
+#
+# niri had hot corners disabled; Mod+Tab / Mod+O toggle the overview.
+[hot_corners.top_left]
+enabled = false
+# delay_ms = 500
+# action = "overview-open"
+
+# ==============================================================================
+# Animation
+# niri springs port to umbriel's spring:<damping>,<stiffness> curves.
+# https://docs.noctalia.dev/umbriel/animation/
+[animation.workspaces]
+curve = "spring:0.8,523"    # niri workspace-switch
+
+[animation.windows_in]
+duration_ms = 150
+curve = "0.16,1,0.3,1"      # niri window-open, ease-out-expo
+
+[animation.windows_out]
+duration_ms = 150
+curve = "0.5,1,0.89,1"      # niri window-close, ease-out-quad
+
+# niri window-movement (horizontal-view-movement folds into the same event)
+[animation.windows_move]
+curve = "spring:0.75,323"
+
+[animation.windows_resize]
+curve = "spring:0.85,423"   # niri window-resize
+
+[animation.overview]
+curve = "spring:0.85,800"   # niri overview-open-close
+
+# Keep [animation.layers] disabled (the default) — Noctalia animates its own
+# surfaces, and compositor layer animations on top of them cause glitches.
+# niri's config-notification-open-close and screenshot-ui-open animations have
+# no umbriel equivalent (Noctalia draws its own UI).
+
+# ==============================================================================
+# Extra umbriel features, kept from the starting configuration:
+#
+# Named scratchpads can launch an application when toggled while empty.
+# [[scratchpad]]
+# name = "music"
+# spawn_when_empty = "spotify"
+# hide_when_empty = true
+# proportional_size = true
+#
+# [[window_rule]]
+# match.app_id = "^spotify$"
+# default_scratchpad = "music"

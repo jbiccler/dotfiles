@@ -135,3 +135,4 @@ export FZF_ALT_C_OPTS="
 export PATH="$PATH:/home/jaron/.lmstudio/bin"
 # End of LM Studio CLI section
 
+export PATH="$HOME/.local/bin:$PATH"
