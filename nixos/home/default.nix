@@ -26,6 +26,7 @@ in
     kitty
     lazygit
     megasync 
+    neovim
     opencode
     qbittorrent
     ripgrep
@@ -34,10 +35,9 @@ in
     zed-editor 
     zoxide
     zsh
-  ]
+  ];
 
-
-  # LazyVim is managed by pfassina/lazyvim-nix. It generates and manages
+    # LazyVim is managed by pfassina/lazyvim-nix. It generates and manages
   # ~/.config/nvim from the existing configuration directory in the repo.
   programs.lazyvim = {
     enable = true;

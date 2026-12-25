@@ -13,10 +13,12 @@
   # SATA/AHCI laptop storage and USB/SD controllers.
   boot.initrd.availableKernelModules = [
     "xhci_pci"
+    "ehci_pci"
     "ahci"
     "usb_storage"
     "sd_mod"
     "sdhci_pci"
+    "rtsx_pci_sdmmc"
   ];
 
   # Intel HD Graphics 5500 (Broadwell) early KMS.
@@ -30,33 +32,21 @@
 
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/18b4709d-de2a-48e4-88ed-c9f8fd96cf69";
-    fsType = "ext4";
-    options = [ "noatime" ];
-  };
+  fileSystems."/" =
+    { device = "/dev/disk/by-uuid/cc324d8b-e9e0-49d5-b9ef-948643548a71";
+      fsType = "ext4";
+    };
 
-  fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/c34b7d2d-252b-4cc8-91e8-7420acd04f84";
-    fsType = "ext4";
-    options = [ "noatime" ];
-  };
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/A2D6-56E1";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
 
-  fileSystems."/boot/efi" = {
-    device = "/dev/disk/by-uuid/28D3-1590";
-    fsType = "vfat";
-    options = [ "umask=0077" ];
-  };
+  swapDevices =
+    [ { device = "/dev/disk/by-uuid/a8b3afea-3013-4306-998a-5882caa463a2"; }
+    ];
 
-  swapDevices = [
-    { device = "/dev/disk/by-uuid/c2854047-48c1-4e9c-9237-979bbeb1e5e9"; }
-  ];
-
-  # Hibernate/resume using the existing swap partition.
-  boot.resumeDevice = "/dev/disk/by-uuid/c2854047-48c1-4e9c-9237-979bbeb1e5e9";
-
-  # Existing CachyOS installation uses GRUB on the EFI system partition.
-  # os-prober keeps other OSes (Windows/CachyOS) available in the menu.
   boot.loader = {
     efi = {
       canTouchEfiVariables = true;
