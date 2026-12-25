@@ -79,8 +79,8 @@
     "nvimConfig": {
       "flake": false,
       "locked": {
-        "lastModified": 1798202593,
-        "narHash": "sha256-WHHonsId/NGKadg8wblcJcAK0Ema70iP/T+LncZcQcg=",
+        "lastModified": 1798225354,
+        "narHash": "sha256-2wVYLtGewCnqSnmPI9PIVRhzustoOOAWf3a2t3z+WNw=",
         "path": "/home/jaron/dotfiles/nvim/.config/nvim",
         "type": "path"
       },

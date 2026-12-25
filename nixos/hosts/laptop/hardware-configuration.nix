@@ -10,6 +10,7 @@
 }:
 
 {
+
   # SATA/AHCI laptop storage and USB/SD controllers.
   boot.initrd.availableKernelModules = [
     "xhci_pci"
@@ -50,7 +51,9 @@
   boot.loader = {
     efi = {
       canTouchEfiVariables = true;
-      efiSysMountPoint = "/boot/efi";
+    };
+    systemd-boot = {
+      enable = true;
     };
     grub = {
       enable = true;

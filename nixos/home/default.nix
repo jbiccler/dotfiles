@@ -39,23 +39,23 @@ in
 
     # LazyVim is managed by pfassina/lazyvim-nix. It generates and manages
   # ~/.config/nvim from the existing configuration directory in the repo.
-  programs.lazyvim = {
-    enable = true;
-    configFiles = builtins.unsafeDiscardStringContext (toString nvimConfig);
-    extraPackages = with pkgs; [
-      gcc
-      gnumake
-      nodejs
-      python3
-      unzip
-    ];
-  };
-
-  programs.neovim = {
-    defaultEditor = true;
-    viAlias = true;
-    vimAlias = true;
-  };
+  # programs.lazyvim = {
+  #   enable = true;
+  #   configFiles = builtins.unsafeDiscardStringContext (toString nvimConfig);
+  #   extraPackages = with pkgs; [
+  #     gcc
+  #     gnumake
+  #     nodejs
+  #     python3
+  #     unzip
+  #   ];
+  # };
+  #
+  # programs.neovim = {
+  #   defaultEditor = true;
+  #   viAlias = true;
+  #   vimAlias = true;
+  # };
 
   # Configurations already present in this dotfiles repository.
   # Only packages from pkglist.txt (plus the desktop configs used by the
