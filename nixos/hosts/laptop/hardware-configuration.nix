@@ -48,19 +48,29 @@
     [ { device = "/dev/disk/by-uuid/a8b3afea-3013-4306-998a-5882caa463a2"; }
     ];
 
+  # Use the GRUB 2 boot loader.
   boot.loader = {
+    timeout = 10;
+    systemd-boot.enable = false;
     efi = {
+      efiSysMountPoint = "/boot";
       canTouchEfiVariables = true;
     };
-    systemd-boot = {
-      enable = true;
-    };
+
     grub = {
       enable = true;
-      device = "nodev";
       efiSupport = true;
+      devices = ["nodev"];
       useOSProber = true;
-      configurationLimit = 10;
+      extraEntriesBeforeNixOS = false;
+      extraEntries = ''
+        menuentry "Reboot" {
+          reboot
+        }
+        menuentry "Poweroff" {
+          halt
+        }
+      '';
     };
   };
 

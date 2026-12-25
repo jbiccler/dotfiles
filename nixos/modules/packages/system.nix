@@ -17,5 +17,7 @@
     unzip
     usbutils
     wget
+    gcc
+    clang
   ];
 }

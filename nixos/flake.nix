@@ -2,9 +2,9 @@
   description = "Modular flake-based NixOS configuration for my machines";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     windscribe = {
@@ -20,10 +20,13 @@
       url = "path:/home/jaron/dotfiles/nvim/.config/nvim";
       flake = false;
     };
+    # Do not add nixpkgs.follows here: overriding an input changes the
+    # derivation hash and causes binary cache misses on noctalia.cachix.org.
+    luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs =
-    { self, nixpkgs, home-manager, windscribe, lazyvim, nvimConfig }:
+    { self, nixpkgs, home-manager, windscribe, lazyvim, nvimConfig, luciole }:
     let
       system = "x86_64-linux";
 
@@ -33,7 +36,7 @@
         host:
         nixpkgs.lib.nixosSystem {
           inherit system;
-          specialArgs = { inherit self lazyvim nvimConfig; };
+          specialArgs = { inherit self lazyvim nvimConfig luciole; };
           modules = [
             home-manager.nixosModules.home-manager
             windscribe.nixosModules.windscribe

@@ -1,4 +1,4 @@
-{ config, pkgs, lib, lazyvim, nvimConfig, ... }:
+{ config, pkgs, lib, lazyvim, nvimConfig, luciole, ... }:
 
 {
   home-manager = {
@@ -9,7 +9,7 @@
     # setup) instead of failing the first Home Manager activation.
     backupFileExtension = "backup";
 
-    extraSpecialArgs = { inherit lazyvim nvimConfig; };
+    extraSpecialArgs = { inherit lazyvim nvimConfig luciole; };
     users.jaron = import ../../home/default.nix;
   };
 }

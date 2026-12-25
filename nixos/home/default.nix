@@ -1,4 +1,4 @@
-{ config, pkgs, lib, lazyvim, nvimConfig, ... }:
+{ config, pkgs, lib, lazyvim, nvimConfig, luciole, ... }:
 
 let
   # The dotfiles repository is kept at ~/dotfiles; Home Manager links the
@@ -8,7 +8,10 @@ let
 in
 
 {
-  imports = [ lazyvim.homeManagerModules.default ];
+  imports = [
+	  lazyvim.homeManagerModules.default
+	  luciole.homeModules.default
+  ];
 
   home.username = "jaron";
   home.homeDirectory = "/home/jaron";
@@ -25,17 +28,28 @@ in
     herdr
     kitty
     lazygit
-    megasync 
+    megasync
     neovim
     opencode
     qbittorrent
     ripgrep
+    rustup
     starship
     yazi
-    zed-editor 
+    zed-editor
     zoxide
     zsh
   ];
+
+  programs.luciole = {
+    enable = true;
+    settings = {
+      browser = {
+        view_mode = "grid";
+        show_hidden = true;
+      };
+    };
+  };
 
     # LazyVim is managed by pfassina/lazyvim-nix. It generates and manages
   # ~/.config/nvim from the existing configuration directory in the repo.
