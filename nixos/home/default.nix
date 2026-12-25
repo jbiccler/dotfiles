@@ -14,6 +14,29 @@ in
   home.homeDirectory = "/home/jaron";
   home.stateVersion = "26.11";
 
+  home.packages = with pkgs; [
+    bat
+    eza
+    fastfetch
+    fd
+    fish
+    fzf
+    google-chrome
+    herdr
+    kitty
+    lazygit
+    megasync 
+    opencode
+    qbittorrent
+    ripgrep
+    starship
+    yazi
+    zed-editor 
+    zoxide
+    zsh
+  ]
+
+
   # LazyVim is managed by pfassina/lazyvim-nix. It generates and manages
   # ~/.config/nvim from the existing configuration directory in the repo.
   programs.lazyvim = {
