@@ -20,6 +20,7 @@ in
   home.packages = with pkgs; [
     bat
     eza
+    en-croissant
     fastfetch
     fd
     fish
