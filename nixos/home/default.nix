@@ -24,6 +24,7 @@ in
     fd
     fish
     fzf
+    go
     google-chrome
     herdr
     kitty
@@ -34,6 +35,7 @@ in
     ripgrep
     rustup
     starship
+    typst
     yazi
     zed-editor
     zoxide
@@ -100,6 +102,10 @@ in
         installDependencies = true;     
       };
       lang.json = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.go = {
         enable = true;
         installDependencies = true;     
       };

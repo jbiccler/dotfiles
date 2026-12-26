@@ -14,6 +14,7 @@
     ../../modules/core/fonts.nix
     ../../modules/core/desktop.nix
     ../../modules/core/home-manager.nix
+    ../../modules/core/git.nix
 
     ../../modules/hardware/laptop.nix
     ../../modules/hardware/nvidia-optimus.nix
