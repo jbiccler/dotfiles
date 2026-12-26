@@ -79,6 +79,10 @@ in
         enable = true;
         installDependencies = true;     
       };
+      lang.cmake = {
+        enable = true;
+        installDependencies = true;     
+      };
       lang.git = {
         enable = true;
         installDependencies = true;     
@@ -92,6 +96,10 @@ in
         installDependencies = true;     
       };
       lang.toml = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.json = {
         enable = true;
         installDependencies = true;     
       };

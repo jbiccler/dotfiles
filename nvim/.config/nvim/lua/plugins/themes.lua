@@ -17,7 +17,4 @@ return {
         "rose-pine/neovim",
         name = "rose-pine"
     },
-    {
-        "metalelf0/black-metal-theme-neovim",
-    },
 }
