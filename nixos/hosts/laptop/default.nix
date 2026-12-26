@@ -24,6 +24,16 @@
 
   networking.hostName = "laptop-jaron";
 
+  # Point nh at this flake and the laptop configuration so commands like
+  # `nh os switch` work from any directory.
+  programs.nh.flake = "/home/jaron/dotfiles/nixos#laptop";
+
+  nix.settings = {
+    max-jobs = 2;
+    cores = 3;
+  };
+
+
   # The NixOS release this machine was first installed with.
   system.stateVersion = "26.11";
 }

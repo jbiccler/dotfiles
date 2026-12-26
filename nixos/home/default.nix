@@ -54,6 +54,7 @@ in
   # ~/.config/nvim from the existing configuration directory in the repo.
   programs.lazyvim = {
     enable = true;
+    installCoreDependencies = true;
     configFiles = builtins.unsafeDiscardStringContext (toString nvimConfig);
     extraPackages = with pkgs; [
       gcc
@@ -62,6 +63,43 @@ in
       python3
       unzip
     ];
+    extras = {
+      lang.nix.enable = true;
+      lang.python = {
+        enable = true;
+        installDependencies = true;        # Install ruff
+        installRuntimeDependencies = false; # Install python3
+      };
+      lang.rust = {
+        enable = true;
+        installDependencies = true;        # Install gopls, gofumpt, etc.
+        installRuntimeDependencies = false; # Install go compiler
+      };
+      lang.clangd = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.git = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.docker = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.markdown = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.toml = {
+        enable = true;
+        installDependencies = true;     
+      };
+      lang.typst = {
+        enable = true;
+        installDependencies = true;     
+      };
+    };
   };
 
   programs.neovim = {

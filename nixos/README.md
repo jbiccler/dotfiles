@@ -34,11 +34,40 @@ home/
 
 ## Usage
 
-Build/switch the current laptop:
+[`nh`](https://github.com/nix-community/nh) (the Nix CLI helper) is enabled
+system-wide through `programs.nh`. 
+
+```sh
+# Build and switch the laptop configuration
+nh os switch
+
+# Build and make it the default boot entry
+nh os boot
+
+# Build and activate without making it the default
+nh os test
+
+# Build without activating
+nh os build
+
+# Update flake inputs, then switch
+nh os switch --update
+
+# Search nixpkgs packages or NixOS/home-manager options
+nh search ripgrep
+nh search options programs.lazyvim
+```
+
+The equivalent raw NixOS command for switching is:
 
 ```sh
 sudo nixos-rebuild switch --flake .#laptop
 ```
+
+`programs.nh.clean` enables the `nh-clean` systemd timer. It runs
+`nh clean all --keep 3 --keep-since 7d` weekly, cleaning old system/user
+generations and collecting Nix store garbage. This replaces the previous
+`nix.gc` timer.
 
 Install from a NixOS ISO (review `hardware-configuration.nix` first if the
 partition UUIDs have changed):
@@ -48,7 +77,8 @@ sudo nixos-install --flake .#laptop
 ```
 
 `flake.lock` pins nixpkgs to the current `nixos-26.11` revision. Update it
-deliberately with `nix flake update` when you want newer packages.
+deliberately with `nix flake update` or `nh os switch --update` when you want
+newer packages.
 
 After installing, set a real password for `jaron` (the initial password is
 `changeme`):
@@ -70,10 +100,6 @@ The existing LazyVim configuration is read from `nvim/.config/nvim` and
 materialized into `~/.config/nvim` by the Home Manager module. Home Manager
 also makes Neovim the default editor and provides extra build tools such as
 compilers, Node.js, Python and unzip.
-
-The flake's `nvimConfig` input points at
-`/home/jaron/dotfiles/nvim/.config/nvim`; update that path if the dotfiles
-repository moves.
 
 ## Desktop
 
@@ -98,16 +124,3 @@ with `services.windscribe.enable = true`.
    modules as needed.
 3. Add `new-host = mkHost "new-host";` to `nixosConfigurations` in
    `flake.nix`.
-
-## Package notes
-
-`pkglist.txt` names come from Arch/CachyOS. A few map to differently named
-nixpkgs packages:
-
-| pkglist.txt | NixOS package |
-| --- | --- |
-| `herdr-bin` | `pkgs.herdr` |
-| `megasync-bin` | `pkgs.megasync` (unfree) |
-| `otf-geist-mono-nerd` | `pkgs.nerd-fonts.geist-mono` (`fonts.packages`) |
-| `windscribe-v2-bin` | `ParkerrDev/nixpkgs-windscribe` flake (`services.windscribe`) |
-| `zed` | `pkgs.zed-editor` |

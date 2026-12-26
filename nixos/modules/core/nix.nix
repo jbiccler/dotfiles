@@ -15,9 +15,17 @@
     extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
   };
 
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
+  # nh is the Nix CLI helper. The host-specific flake path is set in the
+  # host configuration.
+  programs.nh = {
+    enable = true;
+
+    # Replaces nix.gc: weekly `nh clean all` cleans old system/user
+    # generations, then runs garbage collection on the Nix store.
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep 3 --keep-since 7d";
+    };
   };
 }
