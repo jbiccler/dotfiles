@@ -10,6 +10,10 @@
 }:
 
 {
+  nix.settings = {
+    max-jobs = 2;
+    cores = 3;
+  };
 
   # SATA/AHCI laptop storage and USB/SD controllers.
   boot.initrd.availableKernelModules = [
